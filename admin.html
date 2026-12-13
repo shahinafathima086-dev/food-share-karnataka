@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FoodShare Karnataka</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        .admin-ngo-card {
+            background: #f3faf5;
+            border: 1px solid #cce4d4;
+            border-left: 6px solid #176b45;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .admin-ngo-card h2 {
+            color: #176b45;
+            margin-bottom: 15px;
+        }
+
+        .admin-ngo-card p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .verify-btn {
+            background: #176b45;
+        }
+
+        .reject-btn {
+            background: #b83232;
+        }
+
+        .verify-btn:hover {
+            background: #105333;
+        }
+
+        .reject-btn:hover {
+            background: #922626;
+        }
+
+        .admin-status {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .admin-status.pending {
+            color: #a66a00;
+        }
+
+        .admin-status.verified {
+            color: #176b45;
+        }
+
+        .admin-status.rejected {
+            color: #b83232;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🍲 FoodShare Karnataka</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="ngo.html">NGO Partners</a>
+        <a href="available.html">Available Food</a>
+    </nav>
+</header>
+
+<section class="admin-dashboard">
+
+    <h1>🛡️ Admin Verification Dashboard</h1>
+
+    <p>Review NGO registration details and update their verification status.</p>
+
+    <div id="adminNGOList">
+        Loading NGO registrations...
+    </div>
+
+</section>
+
+<footer>
+    <p>FoodShare Karnataka © 2026</p>
+</footer>
+
+<script>
+const container=document.getElementById('adminNGOList');
+let adminKey=sessionStorage.getItem('foodshare_admin_key')||'';
+async function adminRequest(path,options={}){const r=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json','x-admin-key':adminKey,...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');return d}
+async function loadAdminNGOs(){container.textContent='Loading NGO applications…';try{if(!adminKey){adminKey=prompt('Enter the administrator key configured in your server .env file:')||'';}if(!adminKey)throw new Error('Admin key is required.');const {ngos}=await adminRequest('/admin/ngos');sessionStorage.setItem('foodshare_admin_key',adminKey);container.innerHTML='';if(!ngos.length){container.textContent='No NGO registrations yet.';return;}ngos.forEach(ngo=>{const card=document.createElement('article');card.className='admin-ngo-card';const h=document.createElement('h2');h.textContent='🏢 '+ngo.name;card.append(h);[['Registration Number',ngo.registrationNumber],['Contact Person',ngo.contactPerson],['Email',ngo.email],['Phone',ngo.phone],['District',ngo.district],['Address',ngo.address],['Service Type',ngo.serviceType],['Registered On',new Date(ngo.createdAt).toLocaleString()]].forEach(([k,v])=>{const p=document.createElement('p');p.textContent=k+': '+(v||'Not provided');card.append(p)});const status=document.createElement('p');status.className='admin-status '+(ngo.status==='Verified'?'verified':ngo.status==='Rejected'?'rejected':'pending');status.textContent='Status: '+ngo.status;card.append(status);const actions=document.createElement('div');actions.className='admin-actions';[['Verified','✅ Verify NGO','verify-btn'],['Rejected','❌ Reject NGO','reject-btn'],['Pending Verification','⏳ Set Pending','btn']].forEach(([statusValue,label,cls])=>{const button=document.createElement('button');button.textContent=label;button.className=cls;button.onclick=async()=>{try{await adminRequest('/admin/ngos/'+ngo.id+'/status',{method:'PATCH',body:JSON.stringify({status:statusValue})});await loadAdminNGOs()}catch(e){alert(e.message)}};actions.append(button)});card.append(actions);container.append(card)})}catch(e){container.textContent=e.message;const retry=document.createElement('button');retry.textContent='Try again';retry.onclick=()=>{adminKey='';sessionStorage.removeItem('foodshare_admin_key');loadAdminNGOs()};container.append(retry)}}
+loadAdminNGOs();
+</script>
+
+</body>
+</html>

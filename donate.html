@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Food - FoodShare Karnataka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>🍲 FoodShare Karnataka</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="donate.html">Donate Food</a>
+        <a href="available.html">Available Food</a>
+        <a href="ngo.html">NGOs</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+</header>
+
+<section id="donate" class="content">
+
+    <h1>Donate Surplus Food</h1>
+
+    <p>
+        Report safe, unserved surplus food.
+        Help connect food providers with NGOs
+        serving people in need.
+    </p>
+
+    <form id="donationForm">
+
+        <h2>Food Provider Details</h2>
+
+        <label>Provider Name</label>
+        <input type="text" id="donor"
+               placeholder="Enter organisation name" required>
+
+        <label>Provider Type</label>
+        <select id="providerType" required>
+            <option value="">Select Provider Type</option>
+            <option>Akshaya Patra</option>
+            <option>Restaurant</option>
+            <option>Hotel</option>
+            <option>Event Organiser</option>
+            <option>Other Organisation</option>
+            <option>Individual</option>
+        </select>
+
+        <label>Contact Number</label>
+        <input type="tel" id="contact"
+               pattern="[0-9]{10}"
+               placeholder="10-digit mobile number" required>
+
+        <h2>Food Details</h2>
+
+        <label>Food Name</label>
+        <input type="text" id="food"
+               placeholder="Example: Rice and Sambar" required>
+
+        <label>Food Category</label>
+        <select id="foodCategory" required>
+            <option value="">Select Food Category</option>
+            <option>Cooked Food</option>
+            <option>Packaged Food</option>
+            <option>Fruits</option>
+            <option>Vegetables</option>
+            <option>Bakery Products</option>
+            <option>Other</option>
+        </select>
+
+        <label>Food Quantity</label>
+        <input type="number" id="quantity"
+               min="1" placeholder="Enter quantity" required>
+
+        <label>Quantity Unit</label>
+        <select id="quantityUnit" required>
+            <option value="">Select Unit</option>
+            <option>Packets</option>
+            <option>Kg</option>
+            <option>Litres</option>
+            <option>Meals</option>
+        </select>
+
+        <label>Food Preparation Date and Time</label>
+        <input type="datetime-local" id="prepared" required>
+
+        <label>Safe Collection Deadline</label>
+        <input type="datetime-local" id="deadline" required>
+
+        <h2>Collection Location</h2>
+
+        <label>Select District</label>
+        <select id="district" required>
+            <option value="">Choose District</option>
+            <option>Bengaluru Urban</option>
+            <option>Mysuru</option>
+            <option>Dakshina Kannada</option>
+            <option>Udupi</option>
+            <option>Uttara Kannada</option>
+            <option>Belagavi</option>
+            <option>Hassan</option>
+            <option>Shivamogga</option>
+            <option>Mandya</option>
+            <option>Kodagu</option>
+        </select>
+
+        <label>Full Pickup Address</label>
+        <textarea id="address"
+                  placeholder="Enter complete pickup address"
+                  required></textarea>
+
+        <h2>Food Safety Information</h2>
+
+        <label>Storage Conditions and Allergens</label>
+        <textarea id="details"
+                  placeholder="Describe storage, temperature and known allergens"
+                  required></textarea>
+
+        <label>
+            <input type="checkbox" id="foodSafety" required>
+            I confirm that this is safe, unused and unserved
+            surplus food, and that its handling and storage
+            information is accurate.
+        </label>
+
+        <button type="submit">Submit Food Donation</button>
+
+    </form>
+
+</section>
+
+<footer>
+    <p>FoodShare Karnataka © 2026</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
